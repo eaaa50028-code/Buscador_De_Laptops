@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Buscador y Comparador Avanzado de Laptops — Encuentra la laptop ideal según tu perfil de uso o especificaciones técnicas. Precios actualizados, comparativas y enlaces de compra.">
+  <meta name="keywords" content="laptops, comparador, buscador, MacBook, ThinkPad, Dell XPS, ASUS ROG, gaming laptop, ultrabook">
+  <meta name="author" content="Laptop Finder Pro">
+  <meta name="theme-color" content="#0A0A0D">
+  <title>Laptop Finder Pro — Buscador y Comparador Avanzado de Laptops</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+</head>
+<body>
+
+  <!-- ========================================
+       NAVBAR
+       ======================================== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#" class="navbar-brand" onclick="UI.showSection('hero'); return false;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+          <line x1="2" y1="20" x2="22" y2="20"></line>
+        </svg>
+        Laptop Finder <span style="color: var(--accent);">Pro</span>
+      </a>
+      <ul class="navbar-nav" id="navbar-nav">
+        <li><a href="#" data-section="hero">Inicio</a></li>
+        <li><a href="#" data-section="search-profile">Por Perfil</a></li>
+        <li><a href="#" data-section="search-manual">Por Specs</a></li>
+        <li>
+          <a href="#" onclick="App.showFavorites(); return false;" class="favorites-count">
+            ♥ Favoritos
+            <span class="badge" style="display:none;">0</span>
+          </a>
+        </li>
+      </ul>
+      <button class="navbar-toggle" id="navbar-toggle" aria-label="Menú">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========================================
+       HERO SECTION
+       ======================================== -->
+  <section id="hero" data-section="hero" class="section-active">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          Base de datos actualizada · 20 modelos
+        </div>
+        <h1 class="hero-title">
+          Encuentra la <span class="text-gradient">laptop ideal</span> según tu perfil o especificaciones exactas.
+        </h1>
+        <p class="hero-subtitle">
+          Compara precios nuevos y usados, revisa especificaciones detalladas, mira videos oficiales y accede a enlaces de compra en las mejores tiendas.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="btn-profile-search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            Buscar por mi Perfil de Uso
+          </button>
+          <button class="btn btn-outline" id="btn-manual-search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+            </svg>
+            Configurar Especificaciones Manualmente
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================
+       SEARCH BY PROFILE
+       ======================================== -->
+  <section data-section="search-profile" class="section-hidden">
+    <div class="container">
+      <div class="section-nav">
+        <button class="back-btn" onclick="App.goBack('hero')">
+          ← Volver al inicio
+        </button>
+      </div>
+      <div class="section-header">
+        <span class="section-label">Paso 1</span>
+        <h2>¿Cuál es tu perfil de uso?</h2>
+        <p>Selecciona el que mejor te describa y te recomendaremos las mejores opciones.</p>
+      </div>
+      <div class="profiles-grid">
+        <div class="profile-card animate-fade-in-up stagger-1" data-profile="student">
+          <span class="icon">🎓</span>
+          <h4>Estudiante General</h4>
+          <p>Word, Excel, navegación, videos</p>
+        </div>
+        <div class="profile-card animate-fade-in-up stagger-2" data-profile="architecture">
+          <span class="icon">🏗️</span>
+          <h4>Arquitectura</h4>
+          <p>Modelado 3D, renders, programas pesados</p>
+        </div>
+        <div class="profile-card animate-fade-in-up stagger-3" data-profile="engineering">
+          <span class="icon">⚙️</span>
+          <h4>Ingeniería</h4>
+          <p>Simulación, código, cálculo numérico</p>
+        </div>
+        <div class="profile-card animate-fade-in-up stagger-4" data-profile="office">
+          <span class="icon">💼</span>
+          <h4>Oficina / Trabajo</h4>
+          <p>Comodidad visual, multitarea, uso prolongado</p>
+        </div>
+        <div class="profile-card animate-fade-in-up stagger-5" data-profile="gamer">
+          <span class="icon">🎮</span>
+          <h4>Gamer</h4>
+          <p>Alto rendimiento, disipación, tasa de refresco</p>
+        </div>
+        <div class="profile-card animate-fade-in-up stagger-6" data-profile="design">
+          <span class="icon">🎨</span>
+          <h4>Diseño Gráfico / Edición</h4>
+          <p>Fidelidad de color, edición 4K</p>
+        </div>
+      </div>
+      <div class="filters-actions" style="margin-top: var(--space-2xl);">
+        <button class="btn btn-primary" id="btn-search-profile">
+          🔍 Buscar Laptops para este Perfil
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================
+       SEARCH BY MANUAL SPECS
+       ======================================== -->
+  <section data-section="search-manual" class="section-hidden">
+    <div class="container">
+      <div class="section-nav">
+        <button class="back-btn" onclick="App.goBack('hero')">
+          ← Volver al inicio
+        </button>
+      </div>
+      <div class="section-header">
+        <span class="section-label">Filtrado Técnico</span>
+        <h2>Configura tus especificaciones</h2>
+        <p>Selecciona los componentes que necesitas. Puedes elegir múltiples opciones por categoría.</p>
+      </div>
+      <div class="filters-container animate-fade-in-up">
+        <!-- Procesador -->
+        <div class="filter-group">
+          <div class="filter-group-title">Procesador</div>
+          <div class="filter-options">
+            <input type="checkbox" class="filter-checkbox" id="proc-i3" name="processor" value="Intel i3">
+            <label class="filter-label" for="proc-i3">Intel i3</label>
+            <input type="checkbox" class="filter-checkbox" id="proc-i5" name="processor" value="Intel i5">
+            <label class="filter-label" for="proc-i5">Intel i5</label>
+            <input type="checkbox" class="filter-checkbox" id="proc-i7" name="processor" value="Intel i7">
+            <label class="filter-label" for="proc-i7">Intel i7</label>
+            <input type="checkbox" class="filter-checkbox" id="proc-i9" name="processor" value="Intel i9">
+            <label class="filter-label" for="proc-i9">Intel i9</label>
+            <input type="checkbox" class="filter-checkbox" id="proc-r3" name="processor" value="AMD Ryzen 3">
+            <label class="filter-label" for="proc-r3">AMD Ryzen 3</label>
+            <input type="checkbox" class="filter-checkbox" id="proc-r5" name="processor" value="AMD Ryzen 5">
+            <label class="filter-label" for="proc-r5">AMD Ryzen 5</label>
+            <input type="checkbox" class="filter-checkbox" id="proc-r7" name="processor" value="AMD Ryzen 7">
+            <label class="filter-label" for="proc-r7">AMD Ryzen 7</label>
+            <input type="checkbox" class="filter-checkbox" id="proc-r9" name="processor" value="AMD Ryzen 9">
+            <label class="filter-label" for="proc-r9">AMD Ryzen 9</label>
+            <input type="checkbox" class="filter-checkbox" id="proc-apple" name="processor" value="Apple M3">
+            <label class="filter-label" for="proc-apple">Apple Silicon</label>
+          </div>
+        </div>
+
+        <!-- RAM -->
+        <div class="filter-group">
+          <div class="filter-group-title">Memoria RAM (GB)</div>
+          <div class="filter-options">
+            <input type="checkbox" class="filter-checkbox" id="ram-8" name="ram" value="8">
+            <label class="filter-label" for="ram-8">8 GB</label>
+            <input type="checkbox" class="filter-checkbox" id="ram-16" name="ram" value="16">
+            <label class="filter-label" for="ram-16">16 GB</label>
+            <input type="checkbox" class="filter-checkbox" id="ram-32" name="ram" value="32">
+            <label class="filter-label" for="ram-32">32 GB</label>
+            <input type="checkbox" class="filter-checkbox" id="ram-64" name="ram" value="64">
+            <label class="filter-label" for="ram-64">64 GB</label>
+          </div>
+        </div>
+
+        <!-- Almacenamiento -->
+        <div class="filter-group">
+          <div class="filter-group-title">Almacenamiento (SSD)</div>
+          <div class="filter-options">
+            <input type="checkbox" class="filter-checkbox" id="sto-256" name="storage" value="256">
+            <label class="filter-label" for="sto-256">256 GB</label>
+            <input type="checkbox" class="filter-checkbox" id="sto-512" name="storage" value="512">
+            <label class="filter-label" for="sto-512">512 GB</label>
+            <input type="checkbox" class="filter-checkbox" id="sto-1024" name="storage" value="1024">
+            <label class="filter-label" for="sto-1024">1 TB</label>
+            <input type="checkbox" class="filter-checkbox" id="sto-2048" name="storage" value="2048">
+            <label class="filter-label" for="sto-2048">2 TB</label>
+          </div>
+        </div>
+
+        <!-- Pantalla Tamaño -->
+        <div class="filter-group">
+          <div class="filter-group-title">Pantalla (Tamaño)</div>
+          <div class="filter-options">
+            <input type="checkbox" class="filter-checkbox" id="scr-13" name="screenSize" value='13"-13.9"'>
+            <label class="filter-label" for="scr-13">13"–13.9"</label>
+            <input type="checkbox" class="filter-checkbox" id="scr-14" name="screenSize" value='14"-14.9"'>
+            <label class="filter-label" for="scr-14">14"–14.9"</label>
+            <input type="checkbox" class="filter-checkbox" id="scr-156" name="screenSize" value="15.6&quot;">
+            <label class="filter-label" for="scr-156">15"–15.9"</label>
+            <input type="checkbox" class="filter-checkbox" id="scr-16" name="screenSize" value='16"+'>
+            <label class="filter-label" for="scr-16">16"+</label>
+          </div>
+        </div>
+
+        <!-- Pantalla Tipo -->
+        <div class="filter-group">
+          <div class="filter-group-title">Pantalla (Tipo de Panel)</div>
+          <div class="filter-options">
+            <input type="checkbox" class="filter-checkbox" id="pan-oled" name="screenType" value="OLED">
+            <label class="filter-label" for="pan-oled">OLED</label>
+            <input type="checkbox" class="filter-checkbox" id="pan-ips" name="screenType" value="IPS">
+            <label class="filter-label" for="pan-ips">IPS</label>
+            <input type="checkbox" class="filter-checkbox" id="pan-120" name="screenType" value="120Hz+">
+            <label class="filter-label" for="pan-120">120Hz+</label>
+          </div>
+        </div>
+
+        <!-- Batería -->
+        <div class="filter-group">
+          <div class="filter-group-title">Batería (Capacidad)</div>
+          <div class="filter-options">
+            <input type="checkbox" class="filter-checkbox" id="bat-lt50" name="battery" value="<50Wh">
+            <label class="filter-label" for="bat-lt50">&lt; 50Wh</label>
+            <input type="checkbox" class="filter-checkbox" id="bat-50-70" name="battery" value="50-70Wh">
+            <label class="filter-label" for="bat-50-70">50 – 70Wh</label>
+            <input type="checkbox" class="filter-checkbox" id="bat-gt70" name="battery" value=">70Wh">
+            <label class="filter-label" for="bat-gt70">&gt; 70Wh</label>
+          </div>
+        </div>
+
+        <div class="filters-actions">
+          <button class="btn btn-primary" id="btn-search-manual">
+            🔍 Buscar con estos filtros
+          </button>
+          <button class="btn btn-ghost" id="btn-clear-filters">
+            🧹 Limpiar filtros
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================
+       RESULTS
+       ======================================== -->
+  <section data-section="results" class="section-hidden">
+    <div class="container">
+      <div class="section-nav">
+        <button class="back-btn" onclick="App.goBack('hero')">
+          ← Nueva búsqueda
+        </button>
+      </div>
+      <div class="results-header">
+        <div class="results-count" id="results-count">
+          <strong>0</strong> resultados
+        </div>
+        <select class="sort-select" id="sort-select">
+          <option value="relevance">Ordenar: Relevancia</option>
+          <option value="price-low">Precio: Menor a Mayor</option>
+          <option value="price-high">Precio: Mayor a Menor</option>
+          <option value="name">Nombre A–Z</option>
+          <option value="brand">Marca A–Z</option>
+          <option value="battery">Mayor Batería</option>
+          <option value="weight">Menor Peso</option>
+        </select>
+      </div>
+      <div class="results-grid" id="results-grid">
+        <!-- Product cards rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================
+       DETAIL MODAL
+       ======================================== -->
+  <div class="modal-overlay" id="detail-modal">
+    <div class="modal-content" id="detail-modal-content">
+      <!-- Rendered dynamically by UI.openDetailModal() -->
+    </div>
+  </div>
+
+  <!-- ========================================
+       COMPARE MODAL
+       ======================================== -->
+  <div class="modal-overlay" id="compare-modal">
+    <div class="modal-content" id="compare-modal-content" style="max-width: 1100px;">
+      <!-- Rendered dynamically by Comparator.openCompareModal() -->
+    </div>
+  </div>
+
+  <!-- ========================================
+       COMPARATOR FLOATING BAR
+       ======================================== -->
+  <div class="comparator-bar" id="comparator-bar">
+    <div class="comparator-bar-inner">
+      <div class="comparator-items" id="comparator-items">
+        <!-- Slots rendered by Comparator.updateBar() -->
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="Comparator.openCompareModal()">
+        📊 Comparar Ahora
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================
+       TOAST CONTAINER
+       ======================================== -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ========================================
+       FOOTER
+       ======================================== -->
+  <footer>
+    <div class="container">
+      <p>Laptop Finder Pro — Buscador y Comparador Avanzado de Laptops</p>
+      <p style="margin-top: 4px;">Los precios son estimaciones de referencia en USD. Verifica siempre en la tienda antes de comprar.</p>
+    </div>
+  </footer>
+
+  <!-- ========================================
+       SCRIPTS (Order matters)
+       ======================================== -->
+  <script src="js/data.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/comparator.js"></script>
+  <script src="js/dataService.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
